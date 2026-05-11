@@ -1,0 +1,904 @@
+/* ============================================
+   ROMANTIC PROPOSAL SITE - CSS STYLES
+   Estética de papel artesanal, romântica e cinematográfica
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+
+.romantic-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%);
+  overflow: hidden;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ============================================
+   PARTÍCULAS DE FUNDO
+   ============================================ */
+
+.particles-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  animation: float-particle 15s infinite ease-in-out;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(50px) scale(0);
+    opacity: 0;
+  }
+}
+
+.particle:nth-child(1) {
+  left: 10%;
+  top: 0;
+  animation-delay: 0s;
+  animation-duration: 12s;
+}
+.particle:nth-child(2) {
+  left: 20%;
+  top: 0;
+  animation-delay: 2s;
+  animation-duration: 14s;
+}
+.particle:nth-child(3) {
+  left: 30%;
+  top: 0;
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+.particle:nth-child(4) {
+  left: 40%;
+  top: 0;
+  animation-delay: 1s;
+  animation-duration: 13s;
+}
+.particle:nth-child(5) {
+  left: 50%;
+  top: 0;
+  animation-delay: 3s;
+  animation-duration: 15s;
+}
+.particle:nth-child(6) {
+  left: 60%;
+  top: 0;
+  animation-delay: 5s;
+  animation-duration: 17s;
+}
+.particle:nth-child(7) {
+  left: 70%;
+  top: 0;
+  animation-delay: 2.5s;
+  animation-duration: 14.5s;
+}
+.particle:nth-child(8) {
+  left: 80%;
+  top: 0;
+  animation-delay: 4.5s;
+  animation-duration: 16.5s;
+}
+.particle:nth-child(9) {
+  left: 90%;
+  top: 0;
+  animation-delay: 1.5s;
+  animation-duration: 13.5s;
+}
+.particle:nth-child(10) {
+  left: 15%;
+  top: 0;
+  animation-delay: 3.5s;
+  animation-duration: 15.5s;
+}
+.particle:nth-child(11) {
+  left: 25%;
+  top: 0;
+  animation-delay: 0.5s;
+  animation-duration: 12.5s;
+}
+.particle:nth-child(12) {
+  left: 35%;
+  top: 0;
+  animation-delay: 2.5s;
+  animation-duration: 14.5s;
+}
+.particle:nth-child(13) {
+  left: 45%;
+  top: 0;
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+.particle:nth-child(14) {
+  left: 55%;
+  top: 0;
+  animation-delay: 1s;
+  animation-duration: 13s;
+}
+.particle:nth-child(15) {
+  left: 65%;
+  top: 0;
+  animation-delay: 3s;
+  animation-duration: 15s;
+}
+.particle:nth-child(16) {
+  left: 75%;
+  top: 0;
+  animation-delay: 5s;
+  animation-duration: 17s;
+}
+.particle:nth-child(17) {
+  left: 85%;
+  top: 0;
+  animation-delay: 2s;
+  animation-duration: 14s;
+}
+.particle:nth-child(18) {
+  left: 5%;
+  top: 0;
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+.particle:nth-child(19) {
+  left: 95%;
+  top: 0;
+  animation-delay: 1s;
+  animation-duration: 13s;
+}
+.particle:nth-child(20) {
+  left: 50%;
+  top: 0;
+  animation-delay: 3.5s;
+  animation-duration: 15.5s;
+}
+
+/* ============================================
+   CORAÇÕES FLUTUANTES
+   ============================================ */
+
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 2rem;
+  animation: float-heart 8s infinite ease-in-out;
+  opacity: 0.6;
+  --delay: 0s;
+  animation-delay: var(--delay);
+  color: #000000;
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(30px) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.floating-heart:nth-child(1) {
+  left: 5%;
+  top: 10%;
+  animation-duration: 10s;
+}
+.floating-heart:nth-child(2) {
+  left: 15%;
+  top: 20%;
+  animation-duration: 12s;
+}
+.floating-heart:nth-child(3) {
+  left: 25%;
+  top: 5%;
+  animation-duration: 11s;
+}
+.floating-heart:nth-child(4) {
+  left: 35%;
+  top: 15%;
+  animation-duration: 13s;
+}
+.floating-heart:nth-child(5) {
+  left: 45%;
+  top: 10%;
+  animation-duration: 10.5s;
+}
+.floating-heart:nth-child(6) {
+  left: 55%;
+  top: 20%;
+  animation-duration: 12.5s;
+}
+.floating-heart:nth-child(7) {
+  left: 65%;
+  top: 5%;
+  animation-duration: 11.5s;
+}
+.floating-heart:nth-child(8) {
+  left: 75%;
+  top: 15%;
+  animation-duration: 13.5s;
+}
+.floating-heart:nth-child(9) {
+  left: 85%;
+  top: 10%;
+  animation-duration: 10s;
+}
+.floating-heart:nth-child(10) {
+  left: 10%;
+  top: 30%;
+  animation-duration: 12s;
+}
+.floating-heart:nth-child(11) {
+  left: 30%;
+  top: 25%;
+  animation-duration: 11s;
+}
+.floating-heart:nth-child(12) {
+  left: 50%;
+  top: 30%;
+  animation-duration: 13s;
+}
+.floating-heart:nth-child(13) {
+  left: 70%;
+  top: 25%;
+  animation-duration: 10.5s;
+}
+.floating-heart:nth-child(14) {
+  left: 90%;
+  top: 30%;
+  animation-duration: 12.5s;
+}
+.floating-heart:nth-child(15) {
+  left: 20%;
+  top: 40%;
+  animation-duration: 11.5s;
+}
+
+/* ============================================
+   FASE 1: POP-UPS
+   ============================================ */
+
+.popups-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.popup-note {
+  position: fixed;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.15);
+  animation: popup-appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+  z-index: 20;
+}
+
+@keyframes popup-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.popup-note.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.popup-content {
+  text-align: center;
+}
+
+.popup-text {
+  font-family: "Caveat", cursive;
+  font-size: 1.8rem;
+  color: #000000;
+  margin-bottom: 15px;
+  font-weight: 900;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-yes,
+.btn-no {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+  color: white;
+  animation: pulse-yes 0.8s infinite;
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes pulse-yes {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #e0e0e0 0%, #cccccc 100%);
+  color: #000000;
+  transition: all 0.3s ease;
+}
+
+.btn-no:hover {
+  transform: scale(1.05);
+}
+
+.popup-shadow {
+  position: absolute;
+  bottom: -5px;
+  left: 5px;
+  right: 5px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+/* ============================================
+   EMOJIS DE CHORO
+   ============================================ */
+
+.crying-emoji {
+  position: fixed;
+  font-size: 2rem;
+  animation: cry-fall 2s ease-in forwards;
+  z-index: 15;
+}
+
+@keyframes cry-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.5);
+  }
+}
+
+/* ============================================
+   MENSAGENS DIVERTIDAS
+   ============================================ */
+
+.funny-messages {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.funny-message {
+  position: absolute;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  color: #000000;
+  font-weight: 900;
+  opacity: 0;
+  animation: message-appear 1.5s ease-out forwards;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes message-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1);
+  }
+}
+
+.message-1 {
+  left: 10%;
+  top: 30%;
+  animation-delay: 0.5s;
+}
+
+.message-2 {
+  right: 10%;
+  top: 50%;
+  animation-delay: 1s;
+}
+
+.message-3 {
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  animation-delay: 1.5s;
+}
+
+/* ============================================
+   FASE 2: CELEBRAÇÃO
+   ============================================ */
+
+.celebration-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.celebration-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05);
+  animation: fade-in 1s ease-out;
+  z-index: 1;
+}
+
+@keyframes fade-in {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ============================================
+   BONEQUINHO DESENHADO
+   ============================================ */
+
+
+
+/* ============================================
+   CORAÇÃO DE EMOJIS
+   ============================================ */
+
+.emoji-heart {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  animation: heart-appear 1s ease-out 2.5s both;
+}
+
+.emoji-heart.whirlwind {
+  animation: whirlwind-spin 4s linear 2.5s infinite;
+}
+
+@keyframes heart-appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes whirlwind-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.emoji-item {
+  position: absolute;
+  font-size: 1.8rem;
+  --index: 0;
+  animation: emoji-arrange 1s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s both;
+  color: #000000;
+}
+
+.emoji-item.whirlwind-item {
+  animation: emoji-arrange 1s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s both;
+}
+
+@keyframes emoji-arrange {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: var(--emoji-pos) scale(1);
+  }
+}
+
+/* Posições em forma de coração */
+.emoji-item:nth-child(1) {
+  --emoji-pos: translate(0, -80px);
+  animation-delay: 2.6s;
+}
+.emoji-item:nth-child(2) {
+  --emoji-pos: translate(60px, -60px);
+  animation-delay: 2.65s;
+}
+.emoji-item:nth-child(3) {
+  --emoji-pos: translate(80px, -20px);
+  animation-delay: 2.7s;
+}
+.emoji-item:nth-child(4) {
+  --emoji-pos: translate(80px, 30px);
+  animation-delay: 2.75s;
+}
+.emoji-item:nth-child(5) {
+  --emoji-pos: translate(60px, 70px);
+  animation-delay: 2.8s;
+}
+.emoji-item:nth-child(6) {
+  --emoji-pos: translate(0, 90px);
+  animation-delay: 2.85s;
+}
+.emoji-item:nth-child(7) {
+  --emoji-pos: translate(-60px, 70px);
+  animation-delay: 2.9s;
+}
+.emoji-item:nth-child(8) {
+  --emoji-pos: translate(-80px, 30px);
+  animation-delay: 2.95s;
+}
+.emoji-item:nth-child(9) {
+  --emoji-pos: translate(-80px, -20px);
+  animation-delay: 3s;
+}
+.emoji-item:nth-child(10) {
+  --emoji-pos: translate(-60px, -60px);
+  animation-delay: 3.05s;
+}
+.emoji-item:nth-child(11) {
+  --emoji-pos: translate(-30px, -80px);
+  animation-delay: 3.1s;
+}
+.emoji-item:nth-child(12) {
+  --emoji-pos: translate(30px, -80px);
+  animation-delay: 3.15s;
+}
+.emoji-item:nth-child(13) {
+  --emoji-pos: translate(50px, -50px);
+  animation-delay: 3.2s;
+}
+.emoji-item:nth-child(14) {
+  --emoji-pos: translate(70px, 0px);
+  animation-delay: 3.25s;
+}
+.emoji-item:nth-child(15) {
+  --emoji-pos: translate(70px, 50px);
+  animation-delay: 3.3s;
+}
+.emoji-item:nth-child(16) {
+  --emoji-pos: translate(30px, 80px);
+  animation-delay: 3.35s;
+}
+.emoji-item:nth-child(17) {
+  --emoji-pos: translate(-30px, 80px);
+  animation-delay: 3.4s;
+}
+.emoji-item:nth-child(18) {
+  --emoji-pos: translate(-70px, 50px);
+  animation-delay: 3.45s;
+}
+.emoji-item:nth-child(19) {
+  --emoji-pos: translate(-70px, 0px);
+  animation-delay: 3.5s;
+}
+.emoji-item:nth-child(20) {
+  --emoji-pos: translate(-50px, -50px);
+  animation-delay: 3.55s;
+}
+
+/* ============================================
+   MENSAGEM FINAL
+   ============================================ */
+
+.final-message {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: 70%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  animation: message-fade-in 1s ease-out 4s both;
+}
+
+@keyframes message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.message-text {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 8vw, 4rem);
+  color: #000000;
+  font-weight: 900;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* ============================================
+   CORAÇÕES SUBINDO
+   ============================================ */
+
+.rising-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rising-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: rise-up 3s ease-in forwards;
+  --delay: 0s;
+  animation-delay: var(--delay);
+  opacity: 0;
+  color: #000000;
+}
+
+@keyframes rise-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.5);
+  }
+}
+
+/* ============================================
+   BRILHOS FINAIS
+   ============================================ */
+
+.final-sparkles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: sparkle-twinkle 3s ease-in-out infinite;
+  --delay: 0s;
+  animation-delay: var(--delay);
+  opacity: 0;
+  color: #000000;
+}
+
+@keyframes sparkle-twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .popup-note {
+    width: 160px;
+    padding: 15px;
+  }
+
+  .popup-text {
+    font-size: 1.4rem;
+  }
+
+  .btn-yes,
+  .btn-no {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .message-text {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .doodle-character {
+    width: 100px;
+    height: 150px;
+    top: 25%;
+  }
+
+  .emoji-heart {
+    width: 150px;
+    height: 150px;
+  }
+
+  .emoji-item {
+    font-size: 1.4rem;
+  }
+
+  .funny-message {
+    font-size: 1rem;
+  }
+
+  .floating-heart {
+    font-size: 1.5rem;
+  }
+
+  .crying-emoji {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .popup-note {
+    width: 140px;
+    padding: 12px;
+  }
+
+  .popup-text {
+    font-size: 1.2rem;
+  }
+
+  .btn-yes,
+  .btn-no {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+
+  .message-text {
+    font-size: clamp(1.2rem, 5vw, 2rem);
+  }
+
+  .doodle-character {
+    width: 80px;
+    height: 120px;
+    top: 20%;
+  }
+
+  .emoji-heart {
+    width: 120px;
+    height: 120px;
+  }
+
+  .emoji-item {
+    font-size: 1.2rem;
+  }
+
+  .final-message {
+    top: 65%;
+  }
+}

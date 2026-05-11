@@ -1,0 +1,208 @@
+import React, { useState, useEffect, useRef } from "react";
+import "../styles/romantic.css";
+
+export default function Home() {
+  const [phase, setPhase] = useState<"popups" | "celebration">("popups");
+  const [showPopups, setShowPopups] = useState(true);
+  const [popups, setPopups] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const [cryingEmojis, setCryingEmojis] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const popupCounterRef = useRef(0);
+
+  // Criar pop-ups iniciais
+  useEffect(() => {
+    if (phase === "popups" && showPopups) {
+      const positions = [
+        { x: 10, y: 15 },
+        { x: 75, y: 20 },
+        { x: 15, y: 60 },
+        { x: 70, y: 65 },
+        { x: 40, y: 40 },
+      ];
+
+      positions.forEach((pos, index) => {
+        setTimeout(() => {
+          setPopups((prev) => [
+            ...prev,
+            {
+              id: popupCounterRef.current++,
+              x: pos.x,
+              y: pos.y,
+            },
+          ]);
+        }, index * 300);
+      });
+    }
+  }, [phase, showPopups]);
+
+  const handleNoClick = (popupId: number) => {
+    // Remover o pop-up específico
+    setPopups((prev) => prev.filter((p) => p.id !== popupId));
+
+    // Criar emojis de choro
+    const newCryingEmojis = Array.from({ length: 8 }).map((_, i) => ({
+      id: Math.random(),
+      x: Math.random() * 80 + 10,
+      y: Math.random() * 40 + 20,
+    }));
+    setCryingEmojis((prev) => [...prev, ...newCryingEmojis]);
+
+    // Remover emojis após animação
+    setTimeout(() => {
+      setCryingEmojis([]);
+    }, 2000);
+  };
+
+  const handleYesClick = () => {
+    setShowPopups(false);
+    setPhase("celebration");
+
+    // Tocar música romântica
+    if (audioRef.current) {
+      audioRef.current.play().catch(() => {
+        console.log("Autoplay bloqueado pelo navegador");
+      });
+      setMusicPlaying(true);
+    }
+  };
+
+  return (
+    <div className="romantic-container">
+      {/* Fundo com partículas */}
+      <div className="particles-background">
+        {Array.from({ length: 20 }).map((_, i) => (
+          <div key={i} className="particle"></div>
+        ))}
+      </div>
+
+      {/* Corações flutuantes */}
+      <div className="floating-hearts">
+        {Array.from({ length: 15 }).map((_, i) => (
+          <div key={i} className="floating-heart" style={{ "--delay": `${i * 0.3}s` } as React.CSSProperties}>
+            ♥
+          </div>
+        ))}
+      </div>
+
+      {/* Fase 1: Pop-ups */}
+      {phase === "popups" && (
+        <div className="popups-container">
+          {popups.map((popup) => (
+            <div
+              key={popup.id}
+              className="popup-note"
+              style={{
+                left: `${popup.x}%`,
+                top: `${popup.y}%`,
+              }}
+            >
+              <div className="popup-content">
+                <p className="popup-text">quer namorar comigo?:d</p>
+                <div className="popup-buttons">
+                  <button className="btn-yes" onClick={handleYesClick}>
+                    sim
+                  </button>
+                  <button className="btn-no" onClick={() => handleNoClick(popup.id)}>
+                    não
+                  </button>
+                </div>
+              </div>
+              <div className="popup-shadow"></div>
+            </div>
+          ))}
+
+          {/* Emojis de choro */}
+          {cryingEmojis.map((emoji) => (
+            <div
+              key={emoji.id}
+              className="crying-emoji"
+              style={{
+                left: `${emoji.x}%`,
+                top: `${emoji.y}%`,
+              }}
+            >
+              😭
+            </div>
+          ))}
+
+        {/* Mensagens divertidas */}
+          <div className="funny-messages">
+            <div className="funny-message message-1">não aperta "não" :d</div>
+            <div className="funny-message message-2">não aperta "não" :d</div>
+            <div className="funny-message message-3">não aperta "não" :d</div>
+          </div>
+        </div>
+      )}
+
+      {/* Fase 2: Celebração */}
+      {phase === "celebration" && (
+        <div className="celebration-container">
+          <div className="celebration-overlay"></div>
+
+
+
+          {/* Corações em redemoinho */}
+          <div className="emoji-heart whirlwind">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <div
+                key={i}
+                className="emoji-item whirlwind-item"
+                style={{
+                  "--index": i,
+                } as React.CSSProperties}
+              >
+                ♥
+              </div>
+            ))}
+          </div>
+
+          {/* Mensagem final */}
+          <div className="final-message">
+            <h1 className="message-text">EU TE AMO SUA GATA</h1>
+          </div>
+
+          {/* Corações subindo */}
+          <div className="rising-hearts">
+            {Array.from({ length: 30 }).map((_, i) => (
+              <div
+                key={i}
+                className="rising-heart"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  "--delay": `${i * 0.1}s`,
+                } as React.CSSProperties}
+              >
+                ♥
+              </div>
+            ))}
+          </div>
+
+          {/* Brilhos finais */}
+          <div className="final-sparkles">
+            {Array.from({ length: 50 }).map((_, i) => (
+              <div
+                key={i}
+                className="sparkle"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  "--delay": `${Math.random() * 3}s`,
+                } as React.CSSProperties}
+              >
+                ✨
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Áudio para música romântica */}
+      <audio
+        ref={audioRef}
+        loop
+        src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA=="
+      />
+    </div>
+  );
+}
